@@ -269,7 +269,7 @@ function Trace({ drift, running, reduced }: { drift: number; running: boolean; r
       ctx.stroke();
       ctx.globalAlpha = 0.5;
       ctx.fillStyle = ink;
-      ctx.font = '600 11px Manrope Variable, Manrope, sans-serif';
+      ctx.font = '600 11px "Inter Tight Variable", sans-serif';
       ctx.textAlign = 'right';
       ctx.fillText('+6 s', w - 4, top + 4);
       ctx.fillText('−4 s', w - 4, bot + 4);

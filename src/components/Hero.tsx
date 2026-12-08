@@ -100,7 +100,7 @@ function SecondsRing() {
             fontWeight="600"
             fill="currentColor"
             fillOpacity="0.32"
-            fontFamily="Manrope Variable, Manrope, sans-serif"
+            fontFamily="Inter Tight Variable, Inter Tight, sans-serif"
           >
             {String(n).padStart(2, '0')}
           </text>

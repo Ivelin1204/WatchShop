@@ -156,7 +156,7 @@ export function WatchProfile({ className }: { className?: string }) {
         <line className="dim" x1={LUG_L + 3} y1="392" x2={LUG_R - 3} y2="392" markerStart={`url(#${id}-arrow)`} markerEnd={`url(#${id}-arrow)`} pathLength={1} />
       </g>
 
-      <g className="prof__labels" fill="currentColor" fontFamily="Manrope Variable, Manrope, sans-serif">
+      <g className="prof__labels" fill="currentColor" fontFamily="Inter Tight Variable, Inter Tight, sans-serif">
         <text x="904" y={(TOP + BASE) / 2 - 4} fontSize="26" fontWeight="500" letterSpacing="-0.5">{t.profile.decimal}</text>
         <text x="904" y={(TOP + BASE) / 2 + 18} fontSize="14" fillOpacity="0.6">{t.profile.drawThick}</text>
         <rect x={CX - pill(t.profile.drawCase) / 2} y="62" width={pill(t.profile.drawCase)} height="34" fill="var(--surface)" />
@@ -166,7 +166,7 @@ export function WatchProfile({ className }: { className?: string }) {
       </g>
 
       {/* numbered part markers */}
-      <g className="prof__marks" fontFamily="Manrope Variable, Manrope, sans-serif" fontSize="14" fontWeight="700" textAnchor="middle">
+      <g className="prof__marks" fontFamily="Inter Tight Variable, Inter Tight, sans-serif" fontSize="14" fontWeight="700" textAnchor="middle">
         {[
           { n: 1, x: CX - 150, y: 158 },
           { n: 2, x: CX - 10 * MM + 20, y: MID - 20 },

@@ -712,7 +712,7 @@ export function createWatchScene(canvas: HTMLCanvasElement, dial: Dial, reduced:
     // the ring is turned to face the back, which already shows the canvas the right way round
     c.save();
     const arc = (str: string, radiusMm: number, top: boolean, sizeMm: number, weight: number) => {
-      c.font = `${weight} ${sizeMm * k}px "Manrope Variable", Manrope, sans-serif`;
+      c.font = `${weight} ${sizeMm * k}px "Inter Tight Variable", "Inter Tight", sans-serif`;
       const chars = [...str];
       const widths = chars.map((ch) => c.measureText(ch).width + 0.06 * k);
       const total = widths.reduce((a, w) => a + w, 0);
@@ -763,7 +763,7 @@ export function createWatchScene(canvas: HTMLCanvasElement, dial: Dial, reduced:
     const S = 1024;
     const C = S / 2;
     const k = C / DIAL_R; // px per mm
-    const font = (w: number, mm: number) => `${w} ${mm * k}px "Manrope Variable", Manrope, sans-serif`;
+    const font = (w: number, mm: number) => `${w} ${mm * k}px "Inter Tight Variable", "Inter Tight", sans-serif`;
     const spacing = (mm: number) => {
       if ('letterSpacing' in c) (c as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = `${mm * k}px`;
     };
@@ -891,7 +891,7 @@ export function createWatchScene(canvas: HTMLCanvasElement, dial: Dial, reduced:
     });
   };
   paintDial(dial);
-  // repaint once the web font is ready, so the dial text uses Manrope
+  // repaint once the web font is ready, so the dial text uses Inter Tight
   document.fonts?.ready.then(() => {
     paintDial(currentDial);
     paintEngraving(currentEngraving);

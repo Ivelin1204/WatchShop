@@ -263,7 +263,7 @@ export function WatchBack({ className }: { className?: string }) {
       <circle cx={C} cy={C} r="167" fill={`url(#${id}-case)`} />
       <circle cx={C} cy={C} r="154" fill={`url(#${id}-polish)`} />
       <circle cx={C} cy={C} r="154" fill="none" stroke="#5f6368" strokeWidth="0.6" />
-      <g fontFamily="Manrope Variable, Manrope, sans-serif" fontWeight="700" fill="#3c3f44" letterSpacing="2.6">
+      <g fontFamily="Inter Tight Variable, Inter Tight, sans-serif" fontWeight="700" fill="#3c3f44" letterSpacing="2.6">
         <text fontSize="7.4">
           <textPath href={`#${id}-caseTop`} startOffset="50%" textAnchor="middle">
             MERID · SOFIA · AUTOMATIC CHRONOGRAPH
@@ -370,7 +370,7 @@ export function WatchBack({ className }: { className?: string }) {
         ))}
 
         {/* engraving on the train bridge, filled in gold */}
-        <g fontFamily="Manrope Variable, Manrope, sans-serif" fontWeight="700" fill="#c79b45" letterSpacing="1.4" textAnchor="middle">
+        <g fontFamily="Inter Tight Variable, Inter Tight, sans-serif" fontWeight="700" fill="#c79b45" letterSpacing="1.4" textAnchor="middle">
           <text x="208" y="282" fontSize="6" transform="rotate(-14 208 282)">
             CALIBRE M-1
           </text>
@@ -386,7 +386,7 @@ export function WatchBack({ className }: { className?: string }) {
           {/* heavy rim on the outer edge */}
           <path d={`M ${C - 116},${C} A 116,116 0 0 1 ${C + 116},${C} L ${C + 106},${C} A 106,106 0 0 0 ${C - 106},${C} Z`} fill={`url(#${id}-rim)`} />
           <path d={`M ${C - 116},${C} A 116,116 0 0 1 ${C + 116},${C}`} fill="none" stroke="#f2f3f4" strokeOpacity="0.6" strokeWidth="0.8" />
-          <text fontFamily="Manrope Variable, Manrope, sans-serif" fontSize="6.6" fontWeight="800" letterSpacing="3.2" fill="#e9c36f">
+          <text fontFamily="Inter Tight Variable, Inter Tight, sans-serif" fontSize="6.6" fontWeight="800" letterSpacing="3.2" fill="#e9c36f">
             <textPath href={`#${id}-rotorArc`} startOffset="50%" textAnchor="middle">
               MERID · SOFIA
             </textPath>

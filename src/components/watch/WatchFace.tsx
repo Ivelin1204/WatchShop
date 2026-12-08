@@ -17,7 +17,7 @@ const CY = 400;
 const SUB_L: [number, number] = [154, 400]; // small seconds
 const SUB_R: [number, number] = [246, 400]; // 30-minute counter
 const SUB_R_SIZE = 27;
-const FONT = 'Manrope Variable, Manrope, sans-serif';
+const FONT = 'Inter Tight Variable, Inter Tight, sans-serif';
 const ORANGE = '#D2591F';
 
 export type WatchView = 'full' | 'head' | 'macro' | 'dial';
