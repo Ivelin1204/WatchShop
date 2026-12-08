@@ -22,11 +22,14 @@ const TEXT = [
   '.review',
   '.reviews__summary',
   '.promises li',
+  '.about .eyebrow',
+  '.about__write',
+  '.about__principles li',
   '.faq__item',
   '.footer__grid > div',
 ];
 
-const MEDIA = ['.config__stage', '.details__stage', '.profile__stage', '.movement__stage', '.fan', '.gallery .shot'];
+const MEDIA = ['.config__stage', '.details__stage', '.profile__stage', '.movement__stage', '.fan', '.gallery .shot', '.about__globe'];
 
 const STAGGER_MS = 90;
 const MAX_STAGGER = 6;

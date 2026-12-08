@@ -312,6 +312,9 @@ export function Footer() {
           <a className="link" href="#delivery">
             {t.footer.returns}
           </a>
+          <a className="link" href="#about">
+            {t.footer.about}
+          </a>
         </div>
         <div>
           <p className="footer__h">{t.footer.care}</p>

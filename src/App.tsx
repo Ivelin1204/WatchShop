@@ -1,3 +1,4 @@
+import { About } from './components/About';
 import { CartProvider } from './cart/CartContext';
 import { BackToTop } from './components/BackToTop';
 import { CartDrawer } from './components/CartDrawer';
@@ -43,6 +44,7 @@ function Shop() {
         <Details />
         <Profile />
         <Movement />
+        <About />
         <Workshop />
         <Reviews />
         <Delivery />

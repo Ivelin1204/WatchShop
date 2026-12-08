@@ -5,7 +5,7 @@ import { useI18n } from '../i18n';
 import { LangSwitch } from './LangSwitch';
 import { LogoMark } from './Logo';
 
-const HREFS = ['#buy', '#details', '#movement', '#delivery'];
+const HREFS = ['#buy', '#details', '#movement', '#about', '#delivery'];
 
 export function Nav() {
   const { count, setOpen } = useCart();

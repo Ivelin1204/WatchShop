@@ -68,7 +68,7 @@ export const en = {
   },
 
   nav: {
-    links: ['The watch', 'Details', 'Movement', 'Delivery'],
+    links: ['The watch', 'Details', 'Movement', 'About us', 'Delivery'],
     home: (brand: string) => `${brand}, back to top`,
     bag: (n: number) => `Open bag, ${n} ${n === 1 ? 'item' : 'items'}`,
     openMenu: 'Open menu',
@@ -198,6 +198,26 @@ export const en = {
     ],
   },
 
+  about: {
+    eyebrow: 'About us',
+    title1: 'Watches from Sofia,',
+    title2: 'made to last.',
+    body: [
+      (street: string) =>
+        `Merid is a small workshop on ${street}. We make one watch and we make it carefully: a Swiss movement, a steel case and sapphire crystal, assembled and regulated by hand.`,
+      () => 'The name comes from the meridian, the line the world sets its time by. Ours runs through Sofia, at 23° 19′ east.',
+    ],
+    write: 'Write to us',
+    principles: [
+      { title: 'Made by hand', body: 'Each watch stays with one watchmaker, from the first screw to the last check.' },
+      { title: 'Small batches', body: 'We build a few at a time, so there is time for every detail.' },
+      { title: 'Kept for years', body: 'Five years on the movement and a free engraving on the back, so it can be handed down.' },
+    ],
+    globe: 'A globe with the meridian through Sofia, 42° 42′ north, 23° 19′ east',
+    lat: '42° 42′ N',
+    lon: '23° 19′ E',
+  },
+
   workshop: {
     eyebrow: (street: string) => `The workshop on ${street}`,
     statement: 'Every Meridian is assembled and regulated by hand in our workshop in Sofia, then timed for five days in five positions.',
@@ -308,6 +328,7 @@ export const en = {
     workshop: 'Workshop',
     write: 'Write to us',
     shop: 'Shop',
+    about: 'About us',
     watch: 'The watch',
     returns: 'Delivery and returns',
     care: 'Care',
