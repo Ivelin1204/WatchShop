@@ -266,9 +266,9 @@ export const en = {
     duties: 'Outside the EU, import duties are collected by the courier on delivery.',
     cutoff: (h: number) => `Orders before ${h}:00 on a working day leave the same day.`,
     promises: [
-      { big: 'Free', title: 'delivery across the EU', body: 'Insured, tracked and signed for.' },
-      { big: '30 days', title: 'to change your mind', body: 'Send it back unworn in its box for a full refund.' },
-      { big: '5 years', title: 'on the movement', body: 'If it stops keeping time, we service it free.' },
+      { num: '€0', unit: '', title: 'Delivery across the EU', body: 'Insured, tracked and signed for.' },
+      { num: '30', unit: 'days', title: 'To change your mind', body: 'Send it back unworn in its box for a full refund.' },
+      { num: '5', unit: 'years', title: 'Warranty on the movement', body: 'If it stops keeping time, we service it free.' },
     ],
     faq: [
       {

@@ -107,38 +107,20 @@ export function Delivery() {
             </p>
           </div>
 
-          {/* promises */}
+          {/* promises: one panel, a big figure beside each promise */}
           <ul className="promises">
-            <li>
-              <span className="promises__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M3 6h11v9H3z M14 9h4l3 3v3h-7 M6.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z M17.5 18a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-                </svg>
-              </span>
-              <strong className="promises__big">{t.delivery.promises[0].big}</strong>
-              <span className="promises__title">{t.delivery.promises[0].title}</span>
-              <span className="promises__body">{t.delivery.promises[0].body}</span>
-            </li>
-            <li>
-              <span className="promises__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M4 12a8 8 0 1 0 2.4-5.7 M4 4v4h4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              <strong className="promises__big">{t.delivery.promises[1].big}</strong>
-              <span className="promises__title">{t.delivery.promises[1].title}</span>
-              <span className="promises__body">{t.delivery.promises[1].body}</span>
-            </li>
-            <li>
-              <span className="promises__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </span>
-              <strong className="promises__big">{t.delivery.promises[2].big}</strong>
-              <span className="promises__title">{t.delivery.promises[2].title}</span>
-              <span className="promises__body">{t.delivery.promises[2].body}</span>
-            </li>
+            {t.delivery.promises.map((p) => (
+              <li key={p.title}>
+                <span className="promises__fig">
+                  <strong>{p.num}</strong>
+                  {p.unit && <em>{p.unit}</em>}
+                </span>
+                <span className="promises__text">
+                  <span className="promises__title">{p.title}</span>
+                  <span className="promises__body">{p.body}</span>
+                </span>
+              </li>
+            ))}
           </ul>
         </div>
 
