@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BRAND, DIALS, MODEL, priceFor, type DialId } from '../data/product';
 import { useI18n } from '../i18n';
+import { OPEN_COOKIES } from '../lib/consent';
 import { DIAL_EVENT } from './Configurator';
 import { usePrefersReducedMotion } from './watch/useClock';
 import { LogoMark } from './Logo';
@@ -328,7 +329,12 @@ export function Footer() {
       </div>
       <div className="wrap footer__base">
         <span>© 2026 {BRAND.legal}</span>
-        <span>{t.footer.base}</span>
+        <span>
+          {t.footer.base} ·{' '}
+          <button type="button" className="footer__cookies" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIES))}>
+            {t.cookies.footer}
+          </button>
+        </span>
       </div>
     </footer>
   );

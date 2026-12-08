@@ -1,3 +1,4 @@
+import { CookieBanner } from './components/CookieBanner';
 import { About } from './components/About';
 import { CartProvider } from './cart/CartContext';
 import { BackToTop } from './components/BackToTop';
@@ -22,6 +23,7 @@ export default function App() {
   return (
     <LangProvider>
       <CartProvider>{route === 'checkout' ? <CheckoutPage /> : <Shop />}</CartProvider>
+      <CookieBanner />
     </LangProvider>
   );
 }

@@ -337,6 +337,21 @@ export const en = {
     base: 'Prices include VAT · Product photos are AI-generated illustrations',
   },
 
+  cookies: {
+    title: 'Cookies',
+    text: 'We use cookies and local storage so the bag and your language work. Analytics and marketing cookies are used only if you allow them.',
+    acceptAll: 'Accept all',
+    necessaryOnly: 'Necessary only',
+    settings: 'Choose which cookies',
+    save: 'Save my choice',
+    close: 'Close cookie settings',
+    always: 'Always on',
+    necessary: { name: 'Necessary', body: 'Your bag, your language and this choice. The site does not work without them.' },
+    analytics: { name: 'Analytics', body: 'Show us which pages are visited, so we can improve the site. They do not identify you.' },
+    marketing: { name: 'Marketing', body: 'Let ads on other sites be based on your interests.' },
+    footer: 'Cookies',
+  },
+
   cart: {
     title: 'Your bag',
     close: 'Close bag',
