@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BRAND, DIALS, MODEL, priceFor, type DialId } from '../data/product';
 import { useI18n } from '../i18n';
 import { DIAL_EVENT } from './Configurator';
@@ -224,12 +224,18 @@ export function Movement() {
 }
 
 /** Closing lineup: all three dials side by side; choosing one preselects it in the builder. */
+/** where each dial sits in the fan: slate left, midnight centre, bone right */
+const FAN_SLOT: Record<DialId, -1 | 0 | 1> = { slate: -1, midnight: 0, bone: 1 };
+
 export function Close() {
   const { t } = useI18n();
+  const [front, setFront] = useState<DialId>('midnight');
   const choose = (dial: DialId) => {
     window.dispatchEvent(new CustomEvent<DialId>(DIAL_EVENT, { detail: dial }));
     document.getElementById('buy')?.scrollIntoView({ behavior: 'smooth' });
   };
+  // a watch at the back comes forward first; the one in front is chosen
+  const press = (dial: DialId) => (dial === front ? choose(dial) : setFront(dial));
 
   return (
     <section className="section lineup" id="order">
@@ -238,24 +244,40 @@ export function Close() {
           <h2 className="h2">{t.close.title}</h2>
           <p className="lead">{t.close.lead(t.money(MODEL.basePrice), t.money(priceFor('bracelet')))}</p>
         </div>
-        <ul className="lineup__row">
-          {DIALS.map((d) => (
-            <li key={d.id}>
-              <button className="lineup__card" onClick={() => choose(d.id)}>
-                <span className="lineup__watch">
-                  <WatchFace dial={d.id} strap="bracelet" view="head" title={t.watchTitle(t.dials[d.id], t.straps.bracelet.name)} />
-                </span>
-                <span className="lineup__name">{t.dials[d.id]}</span>
-                <span className="lineup__cta">
-                  {t.close.choose(t.dials[d.id])}
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                  </svg>
-                </span>
+
+        <div className="fan" role="group" aria-label={t.close.group}>
+          <div className="fan__stage">
+            {DIALS.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                className={`fan__watch ${d.id === front ? 'is-front' : ''} ${FAN_SLOT[d.id] === 0 ? 'is-mid' : ''}`}
+                style={{ '--slot': FAN_SLOT[d.id] } as CSSProperties}
+                aria-label={d.id === front ? t.close.choose(t.dials[d.id]) : t.close.bring(t.dials[d.id])}
+                aria-pressed={d.id === front}
+                onPointerEnter={(e) => e.pointerType === 'mouse' && setFront(d.id)}
+                // keyboard focus brings a watch forward; a tap must not, or it would be chosen at once
+                onFocus={(e) => e.currentTarget.matches(':focus-visible') && setFront(d.id)}
+                onClick={() => press(d.id)}
+              >
+                <WatchFace dial={d.id} strap="bracelet" view="head" live={false} title={t.watchTitle(t.dials[d.id], t.straps.bracelet.name)} />
               </button>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+
+          <div className="fan__caption" aria-live="polite">
+            <p className="fan__name" key={front}>
+              {t.dials[front]}
+            </p>
+            <p className="fan__note">{t.close.notes[front]}</p>
+            <button type="button" className="btn btn--solid fan__cta" onClick={() => choose(front)}>
+              {t.close.choose(t.dials[front])}
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

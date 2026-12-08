@@ -294,6 +294,13 @@ export const en = {
     title: 'Three dials. Pick yours.',
     lead: (from: string, bracelet: string) => `From ${from} on leather or rubber, ${bracelet} on the steel bracelet. Free delivery across the EU.`,
     choose: (name: string) => `Choose ${name}`,
+    notes: {
+      slate: 'Dark and calm. Goes with everything, office to weekend.',
+      midnight: 'Deep blue that flashes bright in the sun.',
+      bone: 'Light and classic, like the chronographs of the sixties.',
+    } as Record<DialId, string>,
+    bring: (name: string) => `Show ${name}`,
+    group: 'The three dials',
   },
 
   footer: {
