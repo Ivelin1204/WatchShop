@@ -69,7 +69,7 @@ function SecondsRing() {
   return (
     <svg className="ring" viewBox="0 0 1000 1000" aria-hidden="true">
       <circle cx="500" cy="500" r="470" fill="none" stroke="currentColor" strokeOpacity="0.1" />
-      <circle cx="500" cy="500" r="400" fill="none" stroke="currentColor" strokeOpacity="0.06" />
+      <circle cx="500" cy="500" r="400" fill="none" stroke="var(--forest-ink)" strokeOpacity="0.28" />
       {Array.from({ length: 120 }, (_, i) => {
         const major = i % 10 === 0;
         const mid = i % 2 === 0;

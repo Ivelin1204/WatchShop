@@ -764,6 +764,15 @@ em {
   z-index: -1;
 }
 
+/* a soft forest-green light behind the hero watch */
+.hero__stage::before {
+  inset: 6% -6%;
+  top: calc(6% + var(--nav-h) / 2);
+  background:
+    radial-gradient(closest-side, rgb(var(--ink-rgb) / 0.07), transparent 60%),
+    radial-gradient(closest-side, rgb(var(--forest-rgb) / 0.55), rgb(var(--forest-rgb) / 0.18) 55%, transparent);
+}
+
 .hero__stage,
 .config__stage {
   position: relative;
