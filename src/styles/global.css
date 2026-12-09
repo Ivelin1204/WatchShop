@@ -1229,7 +1229,7 @@ em {
   flex: none;
   width: 20px;
   height: 20px;
-  color: var(--accent-ink);
+  color: var(--forest-ink);
 }
 
 .config__eta strong {
@@ -3135,8 +3135,9 @@ em {
 
 /* footer */
 .footer {
-  background: var(--dark);
-  color: var(--dark-muted);
+  background: var(--forest-deep);
+  color: rgb(var(--ink-rgb) / 0.66);
+  --dark-line: rgb(var(--ink-rgb) / 0.14);
   padding: 72px 0 32px;
   font-size: 15px;
 }
@@ -3178,7 +3179,7 @@ em {
 }
 
 .footer__h {
-  color: var(--dark-ink);
+  color: var(--forest-ink);
   font-weight: 600;
   margin-bottom: 4px;
 }
@@ -4045,7 +4046,7 @@ em {
 .co__trust li::before {
   content: '✓';
   margin-right: 6px;
-  color: var(--accent-ink);
+  color: var(--forest-ink);
 }
 
 .co .checkout__notice {
