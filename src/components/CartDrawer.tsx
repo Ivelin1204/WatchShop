@@ -52,7 +52,7 @@ export function CartDrawer() {
   return (
     <div className={`drawer ${open ? 'is-open' : ''}`} aria-hidden={!open} inert={!open}>
       <div className="drawer__scrim" onClick={() => setOpen(false)} />
-      <div ref={panel} className="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabIndex={-1} data-autofocus>
+      <div ref={panel} className="drawer__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabIndex={-1} data-autofocus>
         <div className="drawer__head">
           <h2 id="drawer-title">{t.cart.title}</h2>
           <button className="icon-btn" onClick={() => setOpen(false)} aria-label={t.cart.close}>

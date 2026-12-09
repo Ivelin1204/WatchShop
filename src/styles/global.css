@@ -34,9 +34,15 @@
 }
 
 html {
+  /* smooth scrolling comes from Lenis (src/lib/smoothScroll.ts); the browser's
+     own smooth scroll stays for visitors without it */
   scroll-behavior: smooth;
   scroll-padding-top: var(--nav-h);
   -webkit-text-size-adjust: 100%;
+}
+
+html.lenis {
+  scroll-behavior: auto;
 }
 
 body {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { DIALS, dialById, type DialId } from '../data/product';
 import { useI18n } from '../i18n';
+import { scrollToY } from '../lib/smoothScroll';
 import { movementImage } from '../three/movementImage';
 import type { WatchScene } from '../three/watchScene';
 import { WatchBack } from './watch/WatchBack';
@@ -132,7 +133,7 @@ export function Showcase3D() {
     const el = section.current;
     if (!el) return;
     const travel = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: el.offsetTop + STOPS[i] * travel, behavior: 'smooth' });
+    scrollToY(el.offsetTop + STOPS[i] * travel);
   };
 
   return (

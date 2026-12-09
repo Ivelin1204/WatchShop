@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { BRAND, DIALS, MODEL, priceFor, type DialId } from '../data/product';
 import { useI18n } from '../i18n';
 import { OPEN_COOKIES } from '../lib/consent';
+import { scrollToEl } from '../lib/smoothScroll';
 import { DIAL_EVENT } from './Configurator';
 import { usePrefersReducedMotion } from './watch/useClock';
 import { LogoMark } from './Logo';
@@ -233,7 +234,7 @@ export function Close() {
   const [front, setFront] = useState<DialId>('midnight');
   const choose = (dial: DialId) => {
     window.dispatchEvent(new CustomEvent<DialId>(DIAL_EVENT, { detail: dial }));
-    document.getElementById('buy')?.scrollIntoView({ behavior: 'smooth' });
+    scrollToEl('#buy');
   };
   // a watch at the back comes forward first; the one in front is chosen
   const press = (dial: DialId) => (dial === front ? choose(dial) : setFront(dial));

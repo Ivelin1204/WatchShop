@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { isSmooth, scrollToY } from '../lib/smoothScroll';
 import { useI18n } from '../i18n';
 import { usePrefersReducedMotion } from './watch/useClock';
 
@@ -33,24 +34,24 @@ export function BackToTop() {
     };
   }, []);
 
-  // our own glide to the top: same length (about 0.8 s) from anywhere on the page,
-  // and it stops the moment you scroll yourself
+  // glide to the top: about 0.8 s from anywhere on the page
   const toTop = () => {
     document.querySelector<HTMLElement>('.nav__logo')?.focus({ preventScroll: true });
     const from = window.scrollY;
     if (reduced || from === 0) {
-      window.scrollTo(0, 0);
+      scrollToY(0, { immediate: true });
       return;
     }
-    const html = document.documentElement;
-    const behaviour = html.style.scrollBehavior;
-    html.style.scrollBehavior = 'auto'; // the page's CSS smooth scrolling would fight each step
+    if (isSmooth()) {
+      scrollToY(0, { duration: Math.min(1.2, 0.6 + from / 8000) });
+      return;
+    }
+    // no smooth scrolling running: step it ourselves, and stop if the visitor scrolls
     const duration = Math.min(1000, 500 + from / 40);
     const start = performance.now();
     let raf = 0;
     const stop = () => {
       cancelAnimationFrame(raf);
-      html.style.scrollBehavior = behaviour;
       window.removeEventListener('wheel', stop);
       window.removeEventListener('touchstart', stop);
       window.removeEventListener('keydown', stop);

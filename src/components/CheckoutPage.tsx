@@ -5,6 +5,7 @@ import { startCheckout, type CheckoutFailure, type ShippingDetails } from '../li
 import { countryName, useI18n } from '../i18n';
 import { goTo } from '../lib/route';
 import { deliveryWindow } from '../lib/shipping';
+import { scrollToY } from '../lib/smoothScroll';
 import { LangSwitch } from './LangSwitch';
 import { LogoMark } from './Logo';
 import { Select } from './Select';
@@ -49,7 +50,7 @@ export function CheckoutPage() {
 
   // a new page: start at the top, with focus on its heading
   useEffect(() => {
-    window.scrollTo(0, 0);
+    scrollToY(0, { immediate: true });
     heading.current?.focus({ preventScroll: true });
   }, []);
 

@@ -94,6 +94,7 @@ export function Select({ label, value, options, onChange, error, format = (v) =>
           ref={list}
           className="select__list"
           role="listbox"
+          data-lenis-prevent
           tabIndex={-1}
           aria-labelledby={`${uid}-l`}
           aria-activedescendant={`${uid}-o${active}`}

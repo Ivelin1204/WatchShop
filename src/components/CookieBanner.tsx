@@ -50,7 +50,7 @@ export function CookieBanner() {
   const none = { analytics: false, marketing: false };
 
   return (
-    <div className={`cookies ${settings ? 'is-settings' : ''}`} role="region" aria-labelledby={`${uid}-t`} ref={box} tabIndex={-1}>
+    <div className={`cookies ${settings ? 'is-settings' : ''}`} role="region" data-lenis-prevent aria-labelledby={`${uid}-t`} ref={box} tabIndex={-1}>
       <div className="cookies__head">
         <svg className="cookies__icon" viewBox="0 0 24 24" aria-hidden="true">
           <path

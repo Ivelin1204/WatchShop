@@ -94,7 +94,7 @@ export function Nav() {
       {/* The menu panel lives outside <header> on purpose: once scrolled, the header
           gets backdrop-filter, which makes it the containing block for position: fixed
           children, so a panel inside it would be squeezed into the 72 px bar. */}
-      <div id="mobile-menu" className={`mmenu ${menu ? 'is-open' : ''}`} aria-hidden={!menu} inert={!menu}>
+      <div id="mobile-menu" data-lenis-prevent className={`mmenu ${menu ? 'is-open' : ''}`} aria-hidden={!menu} inert={!menu}>
         <nav className="wrap mmenu__links" aria-label={t.nav.mobile}>
           {LINKS.map((l, i) => (
             <a

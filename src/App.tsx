@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { startSmoothScroll } from './lib/smoothScroll';
 import { CookieBanner } from './components/CookieBanner';
 import { About } from './components/About';
 import { CartProvider } from './cart/CartContext';
@@ -20,6 +22,7 @@ import { useScrollReveal } from './lib/useScrollReveal';
 
 export default function App() {
   const route = useRoute();
+  useEffect(() => startSmoothScroll(), []);
   return (
     <LangProvider>
       <CartProvider>{route === 'checkout' ? <CheckoutPage /> : <Shop />}</CartProvider>
