@@ -176,7 +176,7 @@ function Bench({ day, started, done, reduced }: { day: number; started: boolean;
         ) : (
           <canvas ref={canvas} className={`bench__canvas ${ready ? 'is-ready' : ''}`} role="img" aria-label={t.workshop.position(words_.days[day].name)} />
         )}
-        <div className="bench__tag" aria-live="polite">
+        <div className={`bench__tag ${done ? 'is-done' : ''}`} aria-live="polite">
           <span className={`bench__led ${started && !done ? 'is-on' : ''}`} aria-hidden="true" />
           {done ? words_.passed : `${words_.day(day + 1)} · ${words_.days[day].name}`}
           <span className="bench__note">{done ? words_.ready : words_.days[day].note}</span>

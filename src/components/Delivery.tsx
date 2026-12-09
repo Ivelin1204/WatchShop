@@ -63,7 +63,7 @@ export function Delivery() {
               <Select label={t.delivery.deliverTo} value={country} options={countries} format={(c) => countryName(t, c)} placeholder={t.common.choose} onChange={pick} />
               <p className="eta__fee">
                 <span>{t.common.delivery}</span>
-                <strong>{zone.fee ? t.money(zone.fee) : t.common.free}</strong>
+                <strong className={zone.fee ? '' : 'is-free'}>{zone.fee ? t.money(zone.fee) : t.common.free}</strong>
               </p>
             </div>
 

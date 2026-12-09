@@ -52,8 +52,8 @@ function Globe({ label, lat, lon, city, on }: { label: string; lat: string; lon:
     <svg className={`globe ${on ? 'is-on' : ''}`} viewBox="0 0 480 480" role="img" aria-label={label}>
       <defs>
         <radialGradient id="globe-shade" cx="0.62" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#1d1f24" />
-          <stop offset="1" stopColor="#0d0e10" />
+          <stop offset="0" stopColor="#12644a" />
+          <stop offset="1" stopColor="#06281d" />
         </radialGradient>
       </defs>
       <circle cx={C} cy={C} r={R} fill="url(#globe-shade)" />

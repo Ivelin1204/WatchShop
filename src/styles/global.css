@@ -10,6 +10,12 @@
   --line: rgb(var(--ink-rgb) / 0.12);
   --accent: #d2591f;
   --accent-ink: #ec7b43;
+  /* forest green: the second brand colour, used sparingly (the About band,
+     and things that are done, passed or on) */
+  --forest: #0b4a35;
+  --forest-rgb: 11 74 53;
+  --forest-deep: #072f22;
+  --forest-ink: #62c49b;
   --dark: #050506;
   --dark-ink: #ece7dd;
   --dark-muted: #9a958b;
@@ -232,7 +238,7 @@ em {
 }
 
 .btn.is-done {
-  background: var(--accent);
+  background: var(--forest);
   color: #fff;
 }
 
@@ -1950,8 +1956,8 @@ em {
 }
 
 .steps li.is-done .steps__mark {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--forest);
+  border-color: var(--forest-ink);
   color: #fff;
 }
 
@@ -2009,6 +2015,14 @@ em {
 
 .bench__canvas.is-ready {
   opacity: 1;
+}
+
+.bench__tag.is-done {
+  color: var(--forest-ink);
+}
+
+.bench__tag.is-done .bench__note {
+  color: var(--muted);
 }
 
 .bench__tag {
@@ -2216,7 +2230,7 @@ em {
 .review__verified {
   font-size: 12px;
   font-weight: 600;
-  color: #6fcf8e;
+  color: var(--forest-ink);
 }
 
 .review__title {
@@ -2337,6 +2351,10 @@ em {
   font-size: 22px;
   font-weight: 600;
   color: var(--ink);
+}
+
+.eta__fee strong.is-free {
+  color: var(--forest-ink);
 }
 
 .eta__when {
@@ -2470,7 +2488,8 @@ em {
 
 .route li:last-child .route__dot {
   right: 0;
-  background: var(--accent);
+  background: var(--forest-ink);
+  border-color: var(--forest-ink);
 }
 
 .route strong {
@@ -2836,7 +2855,21 @@ em {
   }
 }
 
-/* about us */
+/* about us: the one section on forest green */
+.about {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 80% 20%, rgb(var(--forest-rgb) / 0) 0%, rgb(var(--forest-rgb) / 0) 40%, var(--forest-deep) 100%),
+    var(--forest);
+  --muted: rgb(var(--ink-rgb) / 0.74);
+  --line: rgb(var(--ink-rgb) / 0.2);
+}
+
+.about .eyebrow {
+  color: var(--forest-ink);
+  filter: brightness(1.25);
+}
+
 .about__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -2897,7 +2930,7 @@ em {
 }
 
 .globe__grid path {
-  stroke: rgb(var(--ink-rgb) / 0.13);
+  stroke: rgb(var(--ink-rgb) / 0.16);
   stroke-width: 1;
 }
 
@@ -3267,7 +3300,7 @@ em {
 .cookies__always {
   font-size: 12px;
   font-weight: 600;
-  color: var(--accent-ink);
+  color: var(--forest-ink);
 }
 
 /* on/off switch */
@@ -3293,7 +3326,8 @@ em {
 }
 
 .toggle[aria-checked='true'] {
-  background: var(--accent);
+  background: var(--forest);
+  box-shadow: inset 0 0 0 1px var(--forest-ink);
 }
 
 .toggle[aria-checked='true'] span {
